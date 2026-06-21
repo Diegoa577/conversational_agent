@@ -1,0 +1,104 @@
+services:
+  chroma:
+    image: chromadb/chroma:0.5.20
+    container_name: conversational-agent-chroma
+    ports:
+      - "8001:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      - IS_PERSISTENT=TRUE
+      - PERSIST_DIRECTORY=/chroma/chroma
+      - ANONYMIZED_TELEMETRY=FALSE
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v2/heartbeat"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: conversational-agent
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - CHROMA_HOST=chroma
+      - CHROMA_PORT=8000
+    volumes:
+      - ./data:/app/data
+      # Named volume that caches downloaded speech models (Whisper/Piper)
+      # so they survive container restarts and are not overwritten by the
+      # ./data bind mount. The more specific path wins over the parent bind.
+      - speech_models:/app/data/speech_models
+    depends_on:
+      chroma:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: conversational-agent-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app/frontend
+      - frontend_node_modules:/app/frontend/node_modules
+    environment:
+      - VITE_API_URL=http://agent:8000
+      - VITE_HMR_HOST=localhost
+      - VITE_HMR_PORT=5173
+      - CHOKIDAR_USEPOLLING=true
+    depends_on:
+      - agent
+    stdin_open: true
+    tty: true
+    # Re-install dependencies on startup so the named volume for node_modules
+    # is repopulated if it was empty or removed.
+    command: ["sh", "-c", "npm install && npm run dev -- --host"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5173"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Test runner — does not start by default; use the "test" profile.
+  # It runs with a clean environment so tests control their own settings.
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: test
+    container_name: conversational-agent-tests
+    environment:
+      - CHROMA_HOST=chroma
+      - CHROMA_PORT=8000
+    volumes:
+      - ./tests:/app/tests
+      - ./src:/app/src
+      - ./scripts:/app/scripts
+      - ./pytest.ini:/app/pytest.ini
+      - ./pyproject.toml:/app/pyproject.toml
+      - ./requirements-dev.txt:/app/requirements-dev.txt
+    depends_on:
+      chroma:
+        condition: service_healthy
+    profiles:
+      - test
+    command: ["pytest"]
+
+volumes:
+  chroma_data:
+  frontend_node_modules:
+  speech_models:

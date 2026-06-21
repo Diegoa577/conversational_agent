@@ -1,0 +1,141 @@
+{
+  "app": {
+    "title": "Support Agent"
+  },
+  "languageToggle": {
+    "ariaLabel": "Language preference",
+    "en": "EN",
+    "enAriaLabel": "English language",
+    "es": "ES",
+    "esAriaLabel": "Spanish language"
+  },
+  "chatPage": {
+    "supportChat": "Support chat",
+    "welcome": "Welcome",
+    "welcomeTitle": "How can we help you today?",
+    "welcomeSubtitle": "Select a conversation from the list or start a new one.",
+    "emptyChatTitle": "How can we help you today?",
+    "emptyChatSubtitle": "Describe your order issue and we will collect the details for our support team.",
+    "startConversation": "Start new conversation",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Type your message and press Enter to send…",
+    "disabledPlaceholder": "Select or create a conversation to start chatting…",
+    "sendAriaLabel": "Send message",
+    "openConversations": "Open conversations",
+    "language": "Language",
+    "synthesizeVoice": "Synthesize voice replies",
+    "synthesizeVoiceHelp": "When enabled, voice messages receive a spoken assistant reply.",
+    "conversationMessages": "Conversation messages",
+    "dismiss": "Dismiss",
+    "voiceMessagePlaceholder": "Voice message…",
+    "errors": {
+      "noProviders": "No LLM providers are configured. Add an API key to .env and restart.",
+      "loadConversations": "Could not load conversations. Is the API running?",
+      "startConversation": "Could not start a new conversation. Is the API running?",
+      "loadConversation": "Could not load the selected conversation.",
+      "deleteConversation": "Could not delete the conversation. Please try again.",
+      "selectProvider": "Please select a provider and model first.",
+      "sendMessage": "Failed to get a response. Please try again.",
+      "audioMessage": "Failed to process voice message. Please try again.",
+      "updateLanguage": "Could not update the conversation language. Please try again."
+    }
+  },
+  "messageBubble": {
+    "you": "You",
+    "agent": "Support Agent",
+    "messageAriaLabel": "{{author}} message",
+    "readAloud": "Read message aloud",
+    "stopReading": "Stop reading aloud",
+    "playError": "Could not play audio."
+  },
+  "extractedDataPanel": {
+    "title": "Live ticket summary",
+    "updating": "Updating ticket summary",
+    "escalation": "This conversation requires human escalation.",
+    "sentiment": "Sentiment",
+    "sentiments": {
+      "frustrated": "Frustrated",
+      "positive": "Positive",
+      "neutral": "Neutral"
+    },
+    "empathy": "Empathy response was injected for a frustrated customer.",
+    "summary": "Summary",
+    "extractedInfo": "Extracted information",
+    "fields": {
+      "orderNumber": {
+        "label": "Order number",
+        "guidance": "e.g. #12345 or your order ID"
+      },
+      "category": {
+        "label": "Problem category",
+        "guidance": "What area is the issue in?"
+      },
+      "description": {
+        "label": "Problem description",
+        "guidance": "Brief explanation of the problem"
+      },
+      "urgency": {
+        "label": "Urgency level",
+        "guidance": "How urgent is this for you?"
+      }
+    },
+    "empty": {
+      "title": "Start chatting to extract issue details",
+      "subtitle": "We need the following information to create your support ticket:"
+    },
+    "completion": "Completion",
+    "completionAriaLabel": "Ticket completion: {{progress}} percent",
+    "complete": "Ticket is complete and saved.",
+    "missing": "—"
+  },
+  "providerModelSelector": {
+    "label": "AI model",
+    "ariaLabel": "AI model configuration",
+    "service": "Service",
+    "model": "Model"
+  },
+  "conversationList": {
+    "title": "Conversations",
+    "new": "New",
+    "emptyTitle": "No conversations yet",
+    "emptySubtitle": "Start a new conversation to get help with your order issue.",
+    "deleteTooltip": "Delete conversation",
+    "deleteAriaLabel": "Delete conversation {{id}}",
+    "previewEmpty": "No messages yet",
+    "conversationAriaLabel": "Conversation about {{category}}, last updated {{updatedAt}}",
+    "newIssue": "New issue",
+    "deleteDialog": {
+      "title": "Delete conversation?",
+      "description": "This action cannot be undone. The conversation and all its messages will be permanently removed.",
+      "cancel": "Cancel",
+      "delete": "Delete"
+    },
+    "relativeTime": {
+      "justNow": "Just now",
+      "minutesAgo": "{{count}}m ago",
+      "hoursAgo": "{{count}}h ago",
+      "daysAgo": "{{count}}d ago"
+    }
+  },
+  "audioRecorder": {
+    "tooShort": "Recording too short. Speak a bit longer before stopping.",
+    "notSupported": "Your browser does not support audio recording.",
+    "failed": "Recording failed. Please try again.",
+    "denied": "Microphone access denied or unavailable.",
+    "start": "Click to record voice",
+    "stop": "Recording… click to stop and send"
+  },
+  "audioPlayer": {
+    "play": "Play audio",
+    "stop": "Stop audio",
+    "error": "Could not play audio."
+  },
+  "typingIndicator": {
+    "ariaLabel": "Agent is typing"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "message": "We're sorry, but the application crashed unexpectedly. You can try reloading the page.",
+    "reload": "Reload page"
+  }
+}

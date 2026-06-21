@@ -1,0 +1,141 @@
+{
+  "app": {
+    "title": "Agente de soporte"
+  },
+  "languageToggle": {
+    "ariaLabel": "Preferencia de idioma",
+    "en": "EN",
+    "enAriaLabel": "Idioma inglés",
+    "es": "ES",
+    "esAriaLabel": "Idioma español"
+  },
+  "chatPage": {
+    "supportChat": "Chat de soporte",
+    "welcome": "Bienvenido",
+    "welcomeTitle": "¿Cómo podemos ayudarte hoy?",
+    "welcomeSubtitle": "Selecciona una conversación de la lista o inicia una nueva.",
+    "emptyChatTitle": "¿Cómo podemos ayudarte hoy?",
+    "emptyChatSubtitle": "Describe el problema con tu pedido y recopilaremos los detalles para nuestro equipo de soporte.",
+    "startConversation": "Iniciar nueva conversación",
+    "messageLabel": "Mensaje",
+    "messagePlaceholder": "Escribe tu mensaje y presiona Intro para enviar…",
+    "disabledPlaceholder": "Selecciona o crea una conversación para empezar a chatear…",
+    "sendAriaLabel": "Enviar mensaje",
+    "openConversations": "Abrir conversaciones",
+    "language": "Idioma",
+    "synthesizeVoice": "Sintetizar respuestas de voz",
+    "synthesizeVoiceHelp": "Cuando está activado, los mensajes de voz reciben una respuesta hablada del asistente.",
+    "conversationMessages": "Mensajes de la conversación",
+    "dismiss": "Descartar",
+    "voiceMessagePlaceholder": "Mensaje de voz…",
+    "errors": {
+      "noProviders": "No hay proveedores de LLM configurados. Añade una clave API al .env y reinicia.",
+      "loadConversations": "No se pudieron cargar las conversaciones. ¿La API está en ejecución?",
+      "startConversation": "No se pudo iniciar una nueva conversación. ¿La API está en ejecución?",
+      "loadConversation": "No se pudo cargar la conversación seleccionada.",
+      "deleteConversation": "No se pudo eliminar la conversación. Por favor, inténtalo de nuevo.",
+      "selectProvider": "Por favor, selecciona primero un proveedor y un modelo.",
+      "sendMessage": "No se pudo obtener una respuesta. Por favor, inténtalo de nuevo.",
+      "audioMessage": "No se pudo procesar el mensaje de voz. Por favor, inténtalo de nuevo.",
+      "updateLanguage": "No se pudo actualizar el idioma de la conversación. Por favor, inténtalo de nuevo."
+    }
+  },
+  "messageBubble": {
+    "you": "Tú",
+    "agent": "Agente de soporte",
+    "messageAriaLabel": "Mensaje de {{author}}",
+    "readAloud": "Leer mensaje en voz alta",
+    "stopReading": "Detener lectura en voz alta",
+    "playError": "No se pudo reproducir el audio."
+  },
+  "extractedDataPanel": {
+    "title": "Resumen del ticket en vivo",
+    "updating": "Actualizando resumen del ticket",
+    "escalation": "Esta conversación requiere escalamiento humano.",
+    "sentiment": "Sentimiento",
+    "sentiments": {
+      "frustrated": "Frustrado",
+      "positive": "Positivo",
+      "neutral": "Neutral"
+    },
+    "empathy": "Se inyectó una respuesta de empatía para un cliente frustrado.",
+    "summary": "Resumen",
+    "extractedInfo": "Información extraída",
+    "fields": {
+      "orderNumber": {
+        "label": "Número de pedido",
+        "guidance": "p. ej. #12345 o tu ID de pedido"
+      },
+      "category": {
+        "label": "Categoría del problema",
+        "guidance": "¿En qué área está el problema?"
+      },
+      "description": {
+        "label": "Descripción del problema",
+        "guidance": "Breve explicación del problema"
+      },
+      "urgency": {
+        "label": "Nivel de urgencia",
+        "guidance": "¿Qué tan urgente es esto para ti?"
+      }
+    },
+    "empty": {
+      "title": "Empieza a chatear para extraer los detalles del problema",
+      "subtitle": "Necesitamos la siguiente información para crear tu ticket de soporte:"
+    },
+    "completion": "Completitud",
+    "completionAriaLabel": "Completitud del ticket: {{progress}} por ciento",
+    "complete": "El ticket está completo y guardado.",
+    "missing": "—"
+  },
+  "providerModelSelector": {
+    "label": "Modelo de IA",
+    "ariaLabel": "Configuración del modelo de IA",
+    "service": "Servicio",
+    "model": "Modelo"
+  },
+  "conversationList": {
+    "title": "Conversaciones",
+    "new": "Nueva",
+    "emptyTitle": "Aún no hay conversaciones",
+    "emptySubtitle": "Inicia una nueva conversación para obtener ayuda con el problema de tu pedido.",
+    "deleteTooltip": "Eliminar conversación",
+    "deleteAriaLabel": "Eliminar conversación {{id}}",
+    "previewEmpty": "Aún no hay mensajes",
+    "conversationAriaLabel": "Conversación sobre {{category}}, actualizada por última vez {{updatedAt}}",
+    "newIssue": "Nuevo problema",
+    "deleteDialog": {
+      "title": "¿Eliminar conversación?",
+      "description": "Esta acción no se puede deshacer. La conversación y todos sus mensajes se eliminarán permanentemente.",
+      "cancel": "Cancelar",
+      "delete": "Eliminar"
+    },
+    "relativeTime": {
+      "justNow": "Ahora mismo",
+      "minutesAgo": "hace {{count}} min",
+      "hoursAgo": "hace {{count}} h",
+      "daysAgo": "hace {{count}} d"
+    }
+  },
+  "audioRecorder": {
+    "tooShort": "La grabación es demasiado corta. Habla un poco más antes de detener.",
+    "notSupported": "Tu navegador no admite la grabación de audio.",
+    "failed": "La grabación falló. Por favor, inténtalo de nuevo.",
+    "denied": "Acceso al micrófono denegado o no disponible.",
+    "start": "Pulsa para grabar voz",
+    "stop": "Grabando… pulsa para detener y enviar"
+  },
+  "audioPlayer": {
+    "play": "Reproducir audio",
+    "stop": "Detener audio",
+    "error": "No se pudo reproducir el audio."
+  },
+  "typingIndicator": {
+    "ariaLabel": "El agente está escribiendo"
+  },
+  "errorBoundary": {
+    "title": "Algo salió mal",
+    "message": "Lo sentimos, pero la aplicación se cerró inesperadamente. Puedes intentar recargar la página.",
+    "reload": "Recargar página"
+  }
+}

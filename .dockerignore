@@ -1,0 +1,43 @@
+# Environment
+.env
+.env.local
+.env.*
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+
+# Data generated at runtime
+data/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docs not needed in image
+README.md
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/

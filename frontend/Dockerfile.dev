@@ -1,0 +1,13 @@
+FROM node:20-slim
+
+WORKDIR /app/frontend
+
+# curl is used by docker-compose healthchecks.
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+
+COPY package.json package-lock.json* ./
+RUN npm install
+
+COPY . .
+
+CMD ["npm", "run", "dev", "--", "--host"]
