@@ -178,6 +178,14 @@ docker-compose up --build
 
 The API will be available at `http://localhost:8000` and Chroma at `http://localhost:8001`.
 
+> **Note on Linux/WSL hosts:** the container runs as a non-root user (UID/GID 1000 by default). If your host user has a different UID/GID, the bind mount `./data:/app/data` may be unreadable or unwritable. Build with matching IDs, for example:
+>
+> ```bash
+> USER_ID=$(id -u) GROUP_ID=$(id -g) docker-compose up --build
+> ```
+>
+> On Windows with Docker Desktop the default values usually work.
+
 ### 4. Ingest the knowledge base into Chroma (optional)
 
 RAG is enabled by default. It uses local `sentence-transformers` embeddings, so no API key is required.
@@ -631,4 +639,3 @@ The backend exposes production-ready observability endpoints and structured inst
 - Add more supported languages by extending `src/utils/i18n.py`.
 - Add a circuit breaker for LLM providers.
 - Extend the web UI with dark mode and RAG source citations (a conversation history sidebar is already available).
-- Harden the Docker image for production (non-root user, read-only rootfs, drop capabilities).

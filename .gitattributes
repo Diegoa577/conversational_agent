@@ -1,0 +1,8 @@
+# Normalize line endings for cross-platform development.
+# Critical for files executed inside Linux containers from a Windows host.
+
+* text=auto
+
+# Shell scripts and Docker files must keep LF endings to run in containers.
+*.sh text eol=lf
+Dockerfile text eol=lf

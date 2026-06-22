@@ -1,4 +1,3 @@
-# Stage 1: Build the React frontend
 FROM node:20-slim AS frontend-builder
 
 WORKDIR /app/frontend
@@ -9,13 +8,14 @@ RUN npm install
 COPY frontend/ ./
 RUN npm run build
 
-# Stage 2: Python runtime dependencies shared by production and test
 FROM python:3.11-slim AS python-base
 
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    HOME=/app \
+    NUMBA_CACHE_DIR=/tmp/numba_cache
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
@@ -26,18 +26,27 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Stage 3: Test target — includes dev dependencies and runs pytest by default
+ARG USER_ID=1000
+ARG GROUP_ID=1000
+RUN groupadd --gid ${GROUP_ID} appuser && \
+    useradd --uid ${USER_ID} --gid appuser --home-dir /app --no-create-home --shell /bin/false appuser && \
+    mkdir -p /app/data && \
+    chown -R appuser:appuser /app
+
 FROM python-base AS test
 
 COPY requirements-dev.txt .
 RUN pip install --no-cache-dir -r requirements-dev.txt
 
-COPY . .
+COPY --chown=appuser:appuser . .
+
+USER appuser
 
 CMD ["pytest"]
 
-# Stage 4: Production target
 FROM python-base AS production
+
+USER appuser
 
 # Pre-download the local Whisper model before copying the full source code.
 # This keeps the model layer cached when only application code changes.
@@ -48,10 +57,15 @@ from faster_whisper import WhisperModel
 WhisperModel("small", device="cpu", compute_type="int8")
 PY
 
-COPY . .
+# Pre-download the sentence-transformers embedding model used by RAG.
+# Required so the production container can run with a read-only root filesystem.
+RUN python - <<PY
+from sentence_transformers import SentenceTransformer
+SentenceTransformer("paraphrase-multilingual-mpnet-base-v2")
+PY
 
-# Bring the built frontend into the image, overriding any local dist/.
-COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
+COPY --chown=appuser:appuser . .
+COPY --from=frontend-builder --chown=appuser:appuser /app/frontend/dist ./frontend/dist
 
 EXPOSE 8000
 
